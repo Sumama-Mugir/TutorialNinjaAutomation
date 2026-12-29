@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration status="WARN">
+
+    <Appenders>
+
+        <!-- Console Appender -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout
+                pattern="%d{HH:mm:ss} %-5level %c{1} - %msg%n"/>
+        </Console>
+
+
+        <!-- Rolling File Appender -->
+        <RollingFile name="RollingFile"
+                     fileName="logs/automation.log"
+                     filePattern="logs/archive/automation-%d{yyyy-MM-dd}-%i.log.gz">
+
+            <PatternLayout
+                pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level %c{1} - %msg%n"/>
+
+            <Policies>
+
+                <!-- Daily Rollover -->
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+
+                <!-- Size-Based Rollover -->
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+
+            </Policies>
+
+            <!-- Rollover Strategy -->
+            <DefaultRolloverStrategy max="10"/>
+
+        </RollingFile>
+
+    </Appenders>
+
+
+    <Loggers>
+
+        <Root level="info">
+
+            <AppenderRef ref="Console"/>
+
+            <AppenderRef ref="RollingFile"/>
+
+        </Root>
+
+    </Loggers>
+
+</Configuration>

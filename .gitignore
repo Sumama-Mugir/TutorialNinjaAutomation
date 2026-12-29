@@ -1,0 +1,23 @@
+# Maven generated files
+target/
+
+# TestNG generated files
+test-output/
+
+# Execution logs
+logs/
+
+# Generated reports
+reports/
+
+# Execution screenshots
+screenshots/
+
+# Eclipse IDE files
+.classpath
+.project
+.settings/
+
+# OS generated files
+.DS_Store
+Thumbs.db
